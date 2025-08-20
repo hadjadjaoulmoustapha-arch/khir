@@ -1,0 +1,790 @@
+:root {
+    --primary-green: #006233; /* Algerian Flag Green */
+    --secondary-white: #FFFFFF;
+    --accent-gold: #FFD700; /* Algerian Flag Yellow/Gold for star/crescent */
+    --text-dark: #333333;
+    --text-light: #f4f4f4;
+    --background-light: #e0e0e0;
+    --background-dark: #1a1a1a;
+    --shadow-color: rgba(0, 0, 0, 0.15);
+    --border-color-glass: rgba(255, 255, 255, 0.2);
+    --select-background-green: var(--primary-green); /* Green background for dropdown */
+    --select-options-background-green: #004d26; /* Darker green for dropdown options */
+    --deep-blue-bg: rgba(90, 160, 200, 0.9); /* A slightly deeper blue with transparency for menus/dropdowns */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Changa', sans-serif;
+    background: linear-gradient(135deg, var(--primary-green) 0%, #004d26 100%); /* Green gradient */
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    flex-grow: 1;
+}
+
+/* Header Styling */
+.main-header {
+    background-color: var(--primary-green);
+    color: var(--secondary-white);
+    padding: 40px 20px; /* Increased vertical padding */
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Algeria.svg/1280px-Flag_of_Algeria.svg.png') no-repeat center center;
+    background-size: cover;
+    opacity: 0.1; /* Subtle flag overlay */
+    z-index: 0;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.site-name {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+    background-image: linear-gradient(90deg, var(--accent-gold), var(--secondary-white));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.7));
+}
+
+.site-logo {
+    /* Removed small logo, this class is now unused */
+    /* width: clamp(50px, 10vw, 80px);
+    height: clamp(50px, 10vw, 80px);
+    border-radius: 50%;
+    border: 3px solid var(--accent-gold);
+    box-shadow: 0 0 15px var(--accent-gold);
+    transition: transform 0.3s ease; */
+}
+
+.site-logo:hover {
+    /* Removed small logo, this class is now unused */
+    /* transform: rotate(15deg) scale(1.1); */
+}
+
+.tagline {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    margin-top: 10px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+/* Hamburger Menu */
+.hamburger-menu {
+    position: absolute;
+    top: 30px; /* Adjust as needed */
+    right: 30px; /* Position on the right for RTL */
+    width: 40px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 0;
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+.hamburger-menu .bar {
+    width: 100%;
+    height: 4px;
+    background-color: var(--secondary-white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Side Navigation */
+.side-nav {
+    position: fixed;
+    top: 0;
+    right: -300px; /* Hidden off-screen (RTL) */
+    width: 280px;
+    height: 100vh;
+    background: var(--deep-blue-bg); /* Changed to deeper blue */
+    backdrop-filter: blur(10px); /* Glassmorphism effect */
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth slide-in */
+    z-index: 999; /* Below hamburger but above content */
+    display: flex;
+    flex-direction: column;
+    padding-top: 60px; /* Space for close button */
+}
+
+.side-nav.open {
+    right: 0; /* Slide into view */
+}
+
+.side-nav .close-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px; /* Position on the left inside the nav */
+    background: transparent;
+    border: none;
+    color: var(--accent-gold);
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    padding: 0;
+}
+
+.side-nav .close-btn:hover {
+    transform: rotate(90deg);
+}
+
+.side-nav ul {
+    list-style: none;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.side-nav ul li a {
+    color: var(--secondary-white);
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 10px 15px;
+    display: block;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.side-nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--accent-gold);
+    transform: translateX(-5px); /* Slide effect for links */
+}
+
+/* Overlay for background */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 998; /* Below side-nav */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* General Section Styling */
+section {
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--secondary-white);
+    border-radius: 2px;
+}
+
+/* Donation Form Section (Glassmorphism) */
+.donation-form-section {
+    /* Glassmorphism base */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color-glass);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border-radius: 10px;
+    color: var(--secondary-white);
+    padding: 30px;
+}
+
+.donation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: clamp(1.2rem, 2.8vw, 1.4rem); /* Increased font size */
+    font-weight: bold;
+    color: var(--accent-gold);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"], /* Added for clarity */
+.form-group input[type="password"], /* Added for clarity */
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color-glass);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--secondary-white);
+    font-size: clamp(1.1rem, 2.5vw, 1.25rem); /* Increased font size */
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-green); /* Changed to green */
+    box-shadow: 0 0 10px rgba(0, 98, 51, 0.6); /* Green shadow */
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Custom styles for select box (making it green) */
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--primary-green); /* Changed border to green */
+    border-radius: 8px;
+    font-size: clamp(1.2rem, 2.8vw, 1.4rem); /* Increased font size */
+    transition: all 0.3s ease;
+    outline: none;
+    cursor: pointer; /* Indicate it's clickable */
+
+    background-color: var(--select-background-green); /* Background color for the select box */
+    color: var(--secondary-white); /* Text color for the selected option */
+
+    /* Hide default browser arrow and add custom SVG arrow */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFD700'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); /* Changed arrow fill color to accent-gold */
+    background-repeat: no-repeat;
+    background-position: left 15px center; /* Position arrow on the left for RTL */
+    background-size: 20px; /* Size of the SVG arrow */
+    padding-right: 15px; /* Keep original right padding for text */
+    padding-left: 40px; /* Add more padding on the left for the arrow */
+}
+
+/* Style for the actual dropdown options list. */
+.form-group select option {
+    background-color: var(--select-options-background-green); /* Darker green for the options */
+    color: var(--secondary-white); /* Text color for individual options */
+}
+
+/* Style for the placeholder option (اختر نوعًا) */
+.form-group select option[disabled][hidden] {
+    color: var(--primary-green); /* Changed to green */
+}
+
+/* Ensure focus state is also green */
+.form-group select:focus {
+    border-color: var(--primary-green); /* Changed to green */
+    box-shadow: 0 0 10px rgba(0, 98, 51, 0.6); /* Green shadow */
+    background-color: var(--select-background-green); /* Maintain green background on focus */
+}
+
+.submit-button {
+    background: linear-gradient(45deg, var(--accent-gold), #e6c200); /* Gold gradient */
+    color: var(--text-dark);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    align-self: center; /* Center the button */
+    margin-top: 20px;
+}
+
+.submit-button:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+}
+
+.confirmation-message, .error-message {
+    margin-top: 25px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.confirmation-message p, .error-message p {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem); /* Increased font size */
+}
+
+.confirmation-message {
+    background-color: #d4edda; /* Light green */
+    color: #155724; /* Dark green */
+    border: 1px solid #c3e6cb;
+}
+
+.error-message {
+    background-color: #f8d7da; /* Light red */
+    color: #721c24; /* Dark red */
+    border: 1px solid #f5c6cb;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* New style for file input */
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color-glass);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--secondary-white);
+    font-size: clamp(1.1rem, 2.5vw, 1.25rem); /* Increased font size */
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Style the file input button (pseudo-element) for better appearance */
+.form-group input[type="file"]::-webkit-file-upload-button {
+    background-color: var(--accent-gold);
+    color: var(--text-dark);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px; /* Spacing for RTL */
+    transition: all 0.3s ease;
+    font-family: 'Changa', sans-serif;
+    font-size: 0.95rem;
+}
+
+.form-group input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #e6c200; /* Slightly darker gold */
+}
+
+/* For Firefox */
+.form-group input[type="file"]::file-selector-button {
+    background-color: var(--accent-gold);
+    color: var(--text-dark);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px; /* Spacing for RTL */
+    transition: all 0.3s ease;
+    font-family: 'Changa', sans-serif;
+    font-size: 0.95rem;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background-color: #e6c200;
+}
+
+/* Testimonials Section */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding-top: 20px;
+}
+
+.testimonial-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; /* Ensure cards are same height */
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px); /* lift_shadow from KB */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.testimonial-card h3 {
+    color: var(--accent-gold);
+    font-size: clamp(1.4rem, 3vw, 1.6rem); /* Increased font size */
+    margin-bottom: 15px;
+}
+
+.testimonial-card p {
+    font-size: clamp(1rem, 2.2vw, 1.2rem); /* Increased font size */
+    color: var(--text-light);
+    margin-bottom: 15px;
+    flex-grow: 1; /* Pushes donor name to bottom */
+}
+
+.testimonial-card .donor-name {
+    font-size: clamp(0.95rem, 2vw, 1.1rem); /* Increased font size */
+    font-style: italic;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: auto; /* Aligns to bottom */
+}
+
+/* Footer Styling */
+footer {
+    background-color: var(--background-dark);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+/* Table container styles (used for registration and my stories tables) */
+.registration-table-container {
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    overflow-x: auto; /* For responsive tables */
+    transition: all 0.5s ease-in-out;
+    max-height: 0; /* Initially hidden */
+    opacity: 0;
+    visibility: hidden;
+}
+
+.registration-table-container.visible {
+    max-height: 500px; /* Adjust as needed for content */
+    opacity: 1;
+    visibility: visible;
+}
+
+.registration-table-container h3 {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.registration-table-container h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--secondary-white);
+    border-radius: 2px;
+}
+
+.registration-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.registration-table th, .registration-table td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 15px;
+    text-align: right;
+}
+
+.registration-table th {
+    background-color: var(--primary-green);
+    color: var(--secondary-white);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+}
+
+.registration-table tbody tr {
+    background-color: rgba(255, 255, 255, 0.03);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.registration-table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.registration-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px); /* subtle lift */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.registration-table td {
+    color: var(--text-light);
+}
+
+/* Responsive table styling */
+@media (max-width: 600px) {
+    .registration-table, .registration-table tbody, .registration-table tr, .registration-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .registration-table thead {
+        display: none; /* Hide table headers */
+    }
+
+    .registration-table tr {
+        margin-bottom: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .registration-table td {
+        text-align: right;
+        padding-left: 50%; /* Space for pseudo-element label */
+        position: relative;
+        border: none;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .registration-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        right: 15px; /* Position label for RTL */
+        width: 45%;
+        padding-left: 10px;
+        font-weight: bold;
+        color: var(--accent-gold);
+    }
+}
+
+/* Story submission restricted message */
+.story-submission-restricted {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: var(--secondary-white);
+    font-size: 1.3rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.story-submission-restricted .inline-link {
+    color: var(--accent-gold); /* Make links stand out */
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Social Login Buttons */
+.social-login-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.social-login-buttons button {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.social-login-buttons button img {
+    width: 24px;
+    height: 24px;
+}
+
+.social-login-buttons .google-btn {
+    background-color: #DB4437; /* Google Red */
+    color: white;
+}
+
+.social-login-buttons .facebook-btn {
+    background-color: #4267B2; /* Facebook Blue */
+    color: white;
+}
+
+.social-login-buttons .phone-btn {
+    background-color: var(--primary-green); /* Use site's primary green */
+    color: var(--secondary-white);
+}
+
+.social-login-buttons button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.phone-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+.phone-input-group input[type="tel"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color-glass);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--secondary-white);
+    font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+    outline: none;
+}
+.phone-input-group input[type="tel"]:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 10px rgba(0, 98, 51, 0.6);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .main-header {
+        padding: 30px 0; /* Slightly reduced for smaller screens */
+    }
+
+    .logo-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .site-name {
+        font-size: 2rem;
+    }
+
+    .tagline {
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    section {
+        padding: 30px 15px;
+        margin-bottom: 20px;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr; /* Stack cards on small screens */
+    }
+    .hamburger-menu {
+        top: 20px; /* Adjust for smaller header padding */
+        right: 20px;
+    }
+
+    .social-login-buttons button {
+        font-size: 1rem;
+        padding: 10px 15px;
+    }
+
+    .social-login-buttons button img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-name {
+        font-size: 1.5rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+}

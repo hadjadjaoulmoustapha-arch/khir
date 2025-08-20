@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمانة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@300..800&display=swap" rel="stylesheet">
+    <!-- TinyMCE CDN for rich text editing -->
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></n>
+    <!-- Leaflet CSS for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAo9TchXnBSz9ZEDxRvq7zJbQ/fXFGwtmYmGaQk/" crossorigin=""/>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container">
+            
+            <h1 class="site-name">أمانة</h1>
+        </div>
+        <p class="tagline">ساهم في مجتمع أفضل بتبرعاتك</p>
+
+        <button class="hamburger-menu" aria-label="فتح قائمة التنقل">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </header>
+
+    <nav class="side-nav" id="sideNav">
+        <button class="close-btn" aria-label="إغلاق قائمة التنقل">&times;</button>
+        <ul>
+            <li><a href="#about-section" data-section="about">هدفنا</a></li>
+            <li><a href="#donation-form-section" data-section="form">نموذج التبرع</a></li>
+            <li><a href="#story-submission-section" data-section="story">شارك قصتك</a></li>
+            <li><a href="#testimonials-section" data-section="testimonials">قصص المتبرعين</a></li>
+            <li><a href="#registration-section" data-section="register" id="loginLink">التسجيل/الدخول</a></li>
+            <li><a href="#contact-section" data-section="contact">اتصل بنا</a></li>
+            <li><a href="#map-section" data-section="map">أماكن الأشياء المتبرع بها</a></li>
+        </ul>
+    </nav>
+    <div class="overlay" id="navOverlay"></div>
+
+    <main class="container">
+        <section class="about-section" id="about-section">
+            <h2>هدفنا</h2>
+            <p>
+                نهدف إلى تشجيع أهل الجزائر الكرام على التبرع بأشيائهم غير المستخدمة، لمساعدة المحتاجين وإعادة تدوير الموارد. كل تبرع يحدث فرقًا!
+            </p>
+        </section>
+
+        <section class="donation-form-section glassmorphism" id="donation-form-section">
+            <h2>نموذج التبرع</h2>
+            <form id="donationForm" class="donation-form">
+                <div class="form-group">
+                    <label for="donorName">اسم المتبرع (اختياري):</label>
+                    <input type="text" id="donorName" name="donorName" placeholder="اسمك الكريم">
+                </div>
+                <div class="form-group">
+                    <label for="itemType">نوع الشيء المتبرع به:</label>
+                    <select id="itemType" name="itemType" required>
+                        <option value="" disabled selected hidden>اختر نوعًا</option>
+                        <option value="ملابس">ملابس</option>
+                        <option value="كتب">كتب</option>
+                        <option value="أثاث">أثاث</option>
+                        <option value="أجهزة_إلكترونية">أجهزة إلكترونية</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">وصف مختصر للشيء:</label>
+                    <textarea id="description" name="description" rows="4" placeholder="مثال: قميصان قطنيان بحالة جيدة، طاولة خشبية صغيرة..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="itemImage">صورة الشيء المتبرع به (اختياري):</label>
+                    <input type="file" id="itemImage" name="itemImage" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="pickupLocation">مكان الاستلام:</label>
+                    <input type="text" id="pickupLocation" name="pickupLocation" placeholder="العنوان بالتفصيل" required>
+                </div>
+                <button type="submit" class="submit-button">أرسل التبرع</button>
+            </form>
+            <div id="confirmationMessage" class="confirmation-message" style="display: none;">
+                <p>شكرًا لك! تم استلام تبرعك بنجاح. سيتم التواصل معك قريبًا.</p>
+            </div>
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <p>عذرًا، حدث خطأ أثناء إرسال تبرعك. يرجى المحاولة مرة أخرى.</p>
+            </div>
+        </section>
+
+        <section class="donation-form-section glassmorphism" id="story-submission-section">
+            <h2>شارك قصتك</h2>
+            <div id="storySubmissionWrapper">
+                <div id="storyRestrictedMessage" class="story-submission-restricted" style="display: none;">
+                    <p>الرجاء <a href="#registration-section" class="inline-link" id="loginRedirect">تسجيل الدخول</a> أو <a href="#registration-section" class="inline-link">التسجيل</a> لمشاركة قصتك الملهمة.</p>
+                </div>
+                <form id="storyForm" class="donation-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="storyDonorName">اسمك (اختياري):</label>
+                        <input type="text" id="storyDonorName" name="storyDonorName" placeholder="اسمك الكريم">
+                    </div>
+                    <div class="form-group">
+                        <label for="storyLocation">مدينتك/منطقتك (اختياري):</label>
+                        <input type="text" id="storyLocation" name="storyLocation" placeholder="مثال: الجزائر العاصمة">
+                    </div>
+                    <div class="form-group">
+                        <label for="storyTitle">عنوان قصتك:</label>
+                        <input type="text" id="storyTitle" name="storyTitle" placeholder="عنوان جذاب لقصتك" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="storyComment">قصتك:</label>
+                        <!-- TinyMCE will initialize on this textarea -->
+                        <textarea id="storyComment" name="storyComment" rows="6" placeholder="شاركنا تجربتك الملهمة في التبرع..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">انشر قصتي</button>
+                </form>
+                <div id="storyConfirmationMessage" class="confirmation-message" style="display: none;">
+                    <p>شكرًا لك على مشاركة قصتك! ستظهر قصتك في قسم "قصص المتبرعين" قريبًا.</p>
+                </div>
+                <div id="storyErrorMessage" class="error-message" style="display: none;">
+                    <p>عذرًا، حدث خطأ أثناء نشر قصتك. يرجى المحاولة مرة أخرى.</p>
+                </div>
+            </div>
+            
+            <div id="myStoriesContainer" class="registration-table-container hidden" style="margin-top: 40px;">
+                <h3>قصصي التي شاركتها</h3>
+                <table class="registration-table">
+                    <thead>
+                        <tr>
+                            <th>العنوان</th>
+                            <th>التاريخ</th>
+                            <th>الموقع</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myStoriesTableBody">
+                        <!-- User's stories will be loaded here by JavaScript -->
+                        <tr>
+                            <td colspan="4" style="text-align: center;">لم تشارك أي قصص بعد.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="testimonials-section" id="testimonials-section">
+            <h2>قصص المتبرعين</h2>
+            <div id="testimonialsContainer" class="testimonials-grid">
+                <!-- Testimonials will be loaded here by JavaScript -->
+                <div class="testimonial-card">
+                    <h3>"فكرة رائعة ومبادرة مباركة!"</h3>
+                    <p>كان لدي الكثير من الملابس التي لم أعد أرتديها، وبفضل هذا الموقع، تمكنت من التبرع بها بسهولة لمن يحتاجها. شعور رائع بالانتماء والعطاء. شكرًا لكم!</p>
+                    <span class="donor-name">- فاطمة، الجزائر العاصمة</span>
+                </div>
+                <div class="testimonial-card">
+                    <h3>"تجربة تبرع سلسة ومريحة."</h3>
+                    <p>تبرعت بمجموعة كتب كنت قد قرأتها. عملية الإرسال كانت بسيطة جدًا، وفريق العمل متعاون. أتمنى لكم كل التوفيق في هذا المشروع النبيل.</p>
+                    <span class="donor-name">- أحمد، وهران</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="donation-form-section glassmorphism" id="registration-section">
+            <h2>التسجيل</h2>
+            <form id="registrationForm" class="donation-form">
+                <div class="form-group">
+                    <label for="regUsername">اسم المستخدم:</label>
+                    <input type="text" id="regUsername" name="regUsername" placeholder="اسم المستخدم" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">البريد الإلكتروني:</label>
+                    <input type="email" id="regEmail" name="regEmail" placeholder="example@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">كلمة المرور:</label>
+                    <input type="password" id="regPassword" name="regPassword" placeholder="كلمة المرور" required minlength="6">
+                </div>
+                <button type="submit" class="submit-button">تسجيل</button>
+            </form>
+            <div id="registrationConfirmationMessage" class="confirmation-message" style="display: none;">
+                <p>تم التسجيل بنجاح! مرحباً بك.</p>
+            </div>
+            <div id="registrationErrorMessage" class="error-message" style="display: none;">
+                <p>عذرًا، حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى.</p>
+            </div>
+
+            <div class="registration-options">
+                <p style="text-align: center; margin: 25px 0; font-size: 1.2rem; color: var(--accent-gold);">أو سجل عبر:</p>
+                <div class="social-login-buttons">
+                    <button type="button" class="google-btn" id="googleSignInBtn">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google icon">
+                        سجل بواسطة جوجل
+                    </button>
+                    <button type="button" class="facebook-btn" id="facebookSignInBtn">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/facebook.svg" alt="Facebook icon">
+                        سجل بواسطة فيسبوك
+                    </button>
+                    <button type="button" class="phone-btn" id="phoneSignInBtn">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3596/3596131.png" alt="Phone icon" style="filter: invert(1);">
+                        سجل بواسطة رقم الهاتف
+                    </button>
+                </div>
+                <div id="recaptcha-container" style="margin-top: 20px;"></div>
+                <div class="form-group phone-input-group" id="phoneVerificationGroup" style="display: none;">
+                    <label for="phoneNumber">رقم الهاتف:</label>
+                    <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+213 555 123 456">
+                    <button type="button" class="submit-button" id="sendOtpBtn">إرسال رمز التحقق</button>
+                    <label for="otpCode" style="margin-top: 15px;">رمز التحقق:</label>
+                    <input type="text" id="otpCode" name="otpCode" placeholder="أدخل الرمز هنا">
+                    <button type="button" class="submit-button" id="verifyOtpBtn">التحقق من الرمز</button>
+                </div>
+
+                <div id="loginStatus" style="text-align: center; margin-top: 30px; font-size: 1.2rem; color: var(--accent-gold);">
+                    <!-- User login status will be displayed here -->
+                </div>
+                <button id="logoutBtn" class="submit-button" style="display: none;">تسجيل الخروج</button>
+            </div>
+        </section>
+
+        <section class="donation-form-section glassmorphism" id="contact-section">
+            <h2>اتصل بنا</h2>
+            <form id="contactForm" class="donation-form" action="https://formspree.io/f/YOUR_FORMSPREE_FORM_ID" method="POST">
+                <p style="text-align: center; margin-bottom: 20px; font-size: 1.1rem; color: var(--secondary-white);">
+                    يرجى ملء النموذج أدناه للتواصل معنا. ستصل رسالتك مباشرة إلى البريد الإلكتروني: <span style="color: var(--accent-gold); font-weight: bold;">hadjadjmohammed823@gmail.com</span>
+                </p>
+                <div class="form-group">
+                    <label for="contactName">اسمك الكامل:</label>
+                    <input type="text" id="contactName" name="name" placeholder="الاسم" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">بريدك الإلكتروني:</label>
+                    <input type="email" id="contactEmail" name="email" placeholder="example@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactSubject">الموضوع:</label>
+                    <input type="text" id="contactSubject" name="subject" placeholder="موضوع الرسالة" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">رسالتك:</label>
+                    <textarea id="contactMessage" name="message" rows="6" placeholder="اكتب رسالتك هنا..." required></textarea>
+                </div>
+                <button type="submit" class="submit-button">أرسل الرسالة</button>
+            </form>
+            <div id="contactConfirmationMessage" class="confirmation-message" style="display: none;">
+                <p>شكرًا لك! تم استلام رسالتك بنجاح. سنقوم بالرد عليك قريباً.</p>
+            </div>
+            <div id="contactErrorMessage" class="error-message" style="display: none;">
+                <p>عذرًا، حدث خطأ أثناء إرسال رسالتك. يرجى المحاولة مرة أخرى.</p>
+            </div>
+        </section>
+
+        <section class="map-section glassmorphism" id="map-section">
+            <h2>أماكن تواجد الأشياء المتبرع بها</h2>
+            <div id="donationMap" style="height: 400px; width: 100%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"></div>
+            <p style="text-align: center; margin-top: 20px; font-size: 0.95rem; color: rgba(255,255,255,0.7);">
+                هذه الخريطة تعرض المواقع التقريبية للأشياء المتبرع بها. للمزيد من التفاصيل، يرجى التواصل معنا.
+            </p>
+        </section>
+
+    </main>
+
+    <footer id="contact-footer">
+        <p>&copy; 2024 أمانة. كل الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script> <!-- Added Auth SDK -->
+    <!-- reCAPTCHA v2 (for Firebase Phone Auth) -->
+    <script src="https://www.google.com/recaptcha/api.js?render=explicit" async defer></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20n6fiU2Zm3X2y7Bw9bWd/dqUff2W/XbNXmS9mR/xUM=" crossorigin=""></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
